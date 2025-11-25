@@ -20,6 +20,10 @@ export const Config: Schema<Config> = Schema.object({
   path: Schema.string()
   .description('The path for the webhook endpoint')
   .default('/awh'),
+  target: 
+  Schema.array(String).
+  default([])
+  .description('The target channels to send event messages to'),
 })
 
 export function apply(ctx: Context, config: Config) {
