@@ -1,5 +1,7 @@
 import { Context, Schema } from 'koishi'
+
 import { } from '@koishijs/plugin-server'
+
 import {JobFinishPayload} from './types'
 
 export const name = 'appliedwebhook'
@@ -10,7 +12,8 @@ export const inject = {
 
 
 export interface Config {
-    path: string
+    path: string,
+    target?: string[],
 }
 
 export const Config: Schema<Config> = Schema.object({
@@ -21,9 +24,24 @@ export const Config: Schema<Config> = Schema.object({
 
 export function apply(ctx: Context, config: Config) {
   // write your plugin here
-  ctx.server['post'](config.path, ({ res, body }) => {
-    ctx.logger.info(`[AWH] 收到POST请求: ${JSON.stringify(body)}`)
+  ctx.server['post'](config.path, ({ request, body,status }) => {
+
+    //@ts-ignore
+    const data = request.body as JobFinishPayload
+
+    ctx.logger.debug(`[AWH] 收到POST请求: ${JSON.stringify(data)}`)
+
+    for (const channelId of config.target || []) {
+      ctx.bots.forEach(async bot => {
+
+        await bot.sendMessage(channelId, 
+          `${data.playerName}的${data.amount}个${data.itemId}耗时${data.durationMs/60000}分钟终于合成完了!`)
+      
+      })
+    }
+
     body = { status: 'ok' }
-    res.end(JSON.stringify(body))
+    status = 200
+    return body
   })
 }

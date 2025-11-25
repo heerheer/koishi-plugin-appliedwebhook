@@ -4,4 +4,5 @@ export type JobFinishPayload = {
   amount: number;         // long → number
   durationMs: number;     // long → number
   isOnline: boolean;      // boolean → boolean
+  playerName: string;     // String → string
 };
