@@ -18,5 +18,14 @@
   "devDependencies": {},
   "peerDependencies": {
     "koishi": "^4.18.7"
+  },
+  "koishi": {
+    "description": "Connect to your Applied ME Networks! Need AppliedWebhook MOD.",
+    "service": {
+      "required": [
+        "server"
+      ]
+    },
+    "preview": true
   }
 }
